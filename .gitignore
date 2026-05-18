@@ -6,6 +6,7 @@ __pycache__/
 Thumbs.db
 *.log
 *.zip
+*.md
 instance/
 .env
 .env.*

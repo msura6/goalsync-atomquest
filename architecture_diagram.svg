@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">AtomQuest Goal Portal Architecture</title>
+  <desc id="desc">Architecture diagram for a Flask-based goal setting and tracking portal.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f8f4; }
+      .title { font: 800 38px Arial, sans-serif; fill: #12211f; }
+      .subtitle { font: 400 18px Arial, sans-serif; fill: #53615d; }
+      .box { fill: #ffffff; stroke: #cfd8d3; stroke-width: 2; rx: 18; }
+      .box-dark { fill: #315f58; stroke: #254c47; stroke-width: 2; rx: 18; }
+      .box-soft { fill: #e6efeb; stroke: #bfd2cb; stroke-width: 2; rx: 18; }
+      .label { font: 700 20px Arial, sans-serif; fill: #12211f; }
+      .label-light { font: 700 20px Arial, sans-serif; fill: #ffffff; }
+      .small { font: 400 15px Arial, sans-serif; fill: #5c6864; }
+      .small-light { font: 400 15px Arial, sans-serif; fill: #e8f3ef; }
+      .pill { fill: #b8ddd5; rx: 14; }
+      .pill-text { font: 700 14px Arial, sans-serif; fill: #18322f; }
+      .arrow { stroke: #315f58; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .dash { stroke: #879690; stroke-width: 2; stroke-dasharray: 8 8; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#315f58"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="900"/>
+  <text class="title" x="70" y="70">AtomQuest Goal Portal Architecture</text>
+  <text class="subtitle" x="70" y="104">Flask web portal for role-based goal setting, approvals, quarterly check-ins, governance, and analytics.</text>
+
+  <rect class="box-soft" x="70" y="160" width="260" height="130"/>
+  <text class="label" x="100" y="205">Employee</text>
+  <text class="small" x="100" y="235">Create goals</text>
+  <text class="small" x="100" y="258">Submit sheet</text>
+  <text class="small" x="100" y="281">Update actuals/status</text>
+
+  <rect class="box-soft" x="70" y="345" width="260" height="130"/>
+  <text class="label" x="100" y="390">Manager (L1)</text>
+  <text class="small" x="100" y="420">Review team sheets</text>
+  <text class="small" x="100" y="443">Inline edits</text>
+  <text class="small" x="100" y="466">Approve/comment</text>
+
+  <rect class="box-soft" x="70" y="530" width="260" height="130"/>
+  <text class="label" x="100" y="575">HR / Admin</text>
+  <text class="small" x="100" y="605">Cycles and hierarchy</text>
+  <text class="small" x="100" y="628">Reports and audit</text>
+  <text class="small" x="100" y="651">Unlock and exceptions</text>
+
+  <rect class="box-dark" x="430" y="210" width="310" height="360"/>
+  <text class="label-light" x="465" y="255">Browser UI</text>
+  <text class="small-light" x="465" y="288">HTML, CSS, JavaScript</text>
+  <rect class="pill" x="465" y="325" width="205" height="32"/>
+  <text class="pill-text" x="485" y="347">Demo Mode Switcher</text>
+  <rect class="pill" x="465" y="375" width="208" height="32"/>
+  <text class="pill-text" x="485" y="397">Role-Based Screens</text>
+  <rect class="pill" x="465" y="425" width="220" height="32"/>
+  <text class="pill-text" x="485" y="447">Validation Panel</text>
+  <rect class="pill" x="465" y="475" width="226" height="32"/>
+  <text class="pill-text" x="485" y="497">Charts and Dashboards</text>
+
+  <rect class="box" x="840" y="160" width="300" height="110"/>
+  <text class="label" x="875" y="205">Flask App</text>
+  <text class="small" x="875" y="235">Serves portal and APIs</text>
+  <text class="small" x="875" y="258">app.py</text>
+
+  <rect class="box" x="840" y="320" width="300" height="110"/>
+  <text class="label" x="875" y="365">Workflow Engine</text>
+  <text class="small" x="875" y="395">Goal validation, locking</text>
+  <text class="small" x="875" y="418">approval and rework</text>
+
+  <rect class="box" x="840" y="480" width="300" height="110"/>
+  <text class="label" x="875" y="525">Check-in Engine</text>
+  <text class="small" x="875" y="555">Actuals, status, comments</text>
+  <text class="small" x="875" y="578">progress scoring</text>
+
+  <rect class="box" x="840" y="640" width="300" height="110"/>
+  <text class="label" x="875" y="685">Governance</text>
+  <text class="small" x="875" y="715">Reports, audit, unlocks</text>
+  <text class="small" x="875" y="738">escalations and analytics</text>
+
+  <rect class="box-soft" x="1210" y="245" width="140" height="120"/>
+  <text class="label" x="1238" y="290">Demo</text>
+  <text class="small" x="1230" y="320">localStorage</text>
+  <text class="small" x="1230" y="343">seed data</text>
+
+  <rect class="box-soft" x="1210" y="485" width="140" height="120"/>
+  <text class="label" x="1236" y="530">Export</text>
+  <text class="small" x="1230" y="560">CSV report</text>
+  <text class="small" x="1230" y="583">audit trail</text>
+
+  <path class="arrow" d="M330 225 L430 300"/>
+  <path class="arrow" d="M330 410 L430 390"/>
+  <path class="arrow" d="M330 595 L430 480"/>
+  <path class="arrow" d="M740 390 L840 215"/>
+  <path class="arrow" d="M740 390 L840 375"/>
+  <path class="arrow" d="M740 390 L840 535"/>
+  <path class="arrow" d="M740 390 L840 695"/>
+  <path class="dash" d="M1140 375 L1210 305"/>
+  <path class="dash" d="M1140 695 L1210 545"/>
+
+  <rect class="box" x="170" y="745" width="1060" height="85"/>
+  <text class="label" x="205" y="785">Low-cost hosting path</text>
+  <text class="small" x="205" y="815">GitHub repository -> Render / Railway / Azure App Service -> Flask + Gunicorn -> browser-accessible demo URL</text>
+</svg>

@@ -31,9 +31,20 @@ def frontend_app():
     return send_from_directory(BASE_DIR, "app.js")
 
 
+@app.get("/architecture_diagram.svg")
+def architecture_diagram():
+    return send_from_directory(BASE_DIR, "architecture_diagram.svg")
+
+
 @app.get("/submission-plan")
 def submission_plan():
-    return send_from_directory(BASE_DIR, "submission-plan.md")
+    return jsonify(
+        {
+            "message": "Markdown submission notes were removed from the judge-facing package.",
+            "architecture_diagram": "/architecture_diagram.svg",
+            "credentials": "/api/demo",
+        }
+    )
 
 
 @app.get("/api/health")
