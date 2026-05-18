@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AtomQuest Goal Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="landing-page" id="landingPage">
+      <div class="landing-hero">
+        <div class="landing-copy">
+          <div class="landing-kicker">AtomQuest Hackathon 1.0</div>
+          <h1>AtomQuest Goal Portal</h1>
+          <p>
+            A browser-based goal setting, approval, quarterly check-in, governance, and analytics
+            workspace for employees, managers, and HR teams.
+          </p>
+          <div class="portal-login" aria-label="Demo role login">
+            <div class="login-heading">
+              <span>Choose demo portal</span>
+              <button class="journey-launch" type="button" data-action="start-demo">Start Full Journey</button>
+            </div>
+            <div class="portal-login-grid">
+              <button class="portal-card" type="button" data-action="landing-role" data-role="employee">
+                <span>Employee Portal</span>
+                <strong>Asha Sharma</strong>
+                <small>Create goals, submit for approval, and update quarterly achievements.</small>
+                <em>ID: employee@goalsync.local<br />PIN: employee123</em>
+              </button>
+              <button class="portal-card" type="button" data-action="landing-role" data-role="manager">
+                <span>Manager Portal</span>
+                <strong>Rohan Mehta</strong>
+                <small>Approve goal sheets, return for rework, and add check-in comments.</small>
+                <em>ID: manager@goalsync.local<br />PIN: manager123</em>
+              </button>
+              <button class="portal-card" type="button" data-action="landing-role" data-role="admin">
+                <span>HR / Admin Portal</span>
+                <strong>Priya Nair</strong>
+                <small>Manage cycles, shared goals, reports, audits, and escalations.</small>
+                <em>ID: hr@goalsync.local<br />PIN: hr123</em>
+              </button>
+            </div>
+          </div>
+          <div class="landing-flow" aria-label="Portal workflow">
+            <div>
+              <span>1</span>
+              <strong>Employee Goals</strong>
+            </div>
+            <div>
+              <span>2</span>
+              <strong>Manager Approval</strong>
+            </div>
+            <div>
+              <span>3</span>
+              <strong>Quarterly Check-in</strong>
+            </div>
+            <div>
+              <span>4</span>
+              <strong>HR Tracking</strong>
+            </div>
+          </div>
+          <div class="landing-proof">
+            <span>Role-based access</span>
+            <span>Teams alerts</span>
+            <span>Escalations</span>
+            <span>QoQ analytics</span>
+          </div>
+        </div>
+
+        <div class="hero-scene" aria-hidden="true">
+          <div class="scene-topline">
+            <span>FY 2026 Cycle</span>
+            <span>Q1 Check-in Active</span>
+          </div>
+          <div class="scene-grid">
+            <div class="scene-panel scene-wide">
+              <div class="scene-label">Completion Dashboard</div>
+              <div class="scene-number">74%</div>
+              <div class="scene-bars">
+                <i style="width: 92%"></i>
+                <i style="width: 68%"></i>
+                <i style="width: 54%"></i>
+              </div>
+            </div>
+            <div class="scene-panel">
+              <div class="scene-label">L1 Approvals</div>
+              <div class="scene-number amber">3</div>
+              <div class="scene-mini-list">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="scene-panel">
+              <div class="scene-label">Escalations</div>
+              <div class="scene-number red">2</div>
+              <div class="scene-mini-list">
+                <span></span><span></span>
+              </div>
+            </div>
+            <div class="scene-panel scene-tall">
+              <div class="scene-label">Teams Adaptive Card</div>
+              <div class="scene-card-line strong"></div>
+              <div class="scene-card-line"></div>
+              <div class="scene-card-line short"></div>
+              <div class="scene-pill">Deep link to goal sheet</div>
+            </div>
+            <div class="scene-panel scene-wide">
+              <div class="scene-label">QoQ Achievement Trend</div>
+              <div class="scene-chart">
+                <span style="height: 44%"></span>
+                <span style="height: 63%"></span>
+                <span style="height: 78%"></span>
+                <span style="height: 84%"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-modules">
+        <article>
+          <strong>Role Access</strong>
+          <span>Separate Employee, Manager, and HR/Admin journeys with demo credentials.</span>
+        </article>
+        <article>
+          <strong>Email & Teams</strong>
+          <span>Event notifications, adaptive cards, and deep-linked workflows.</span>
+        </article>
+        <article>
+          <strong>Rule Escalations</strong>
+          <span>Configurable reminders and HR-visible escalation logs.</span>
+        </article>
+        <article>
+          <strong>Analytics</strong>
+          <span>QoQ trends, heatmaps, distributions, and manager effectiveness.</span>
+        </article>
+      </div>
+    </section>
+
+    <div class="app-shell is-hidden" id="portalShell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AQ</div>
+          <div>
+            <h1>AtomQuest Goal Portal</h1>
+            <p id="cycleLabel">FY 2026 Goal Cycle</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="button secondary" id="homeButton" type="button" data-action="show-landing">Home</button>
+          <div class="demo-switch">
+            <span>Demo Mode</span>
+            <div class="role-switcher" id="roleSwitcher" aria-label="Switch demo user"></div>
+          </div>
+          <label class="field compact-field sr-only">
+            <span>Role</span>
+            <select id="personaSelect">
+              <option value="employee">Employee - Asha Sharma</option>
+              <option value="manager">Manager - Rohan Mehta</option>
+              <option value="admin">Admin / HR - Priya Nair</option>
+            </select>
+          </label>
+          <button class="icon-button" id="resetDemo" type="button" title="Reset demo data" aria-label="Reset demo data">R</button>
+        </div>
+      </header>
+
+      <section class="workflow-guide" id="workflowGuide" aria-label="Demo workflow"></section>
+
+      <main class="workspace">
+        <aside class="side-nav" id="sideNav" aria-label="Role sections"></aside>
+        <section class="content" id="app" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
